@@ -1,7 +1,7 @@
 {
   "name": "bipixie",
   "displayName": "BI Pixie for Claude",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A skill that helps Claude read a Power BI semantic model with BI Pixie, paired with the BI Pixie connector.",
   "author": {
     "name": "Gil Raviv",
@@ -16,33 +16,5 @@
   "documentationUrl": "https://bipixie.com/docs/cloud/ai-assistants/claude",
   "supportUrl": "https://bipixie.com/support",
   "privacyPolicyUrl": "https://bipixie.com/privacy",
-  "termsOfServiceUrl": "https://bipixie.com/terms-of-service",
-  "userConfig": {
-    "tenant_id": {
-      "type": "string",
-      "title": "Microsoft Entra tenant ID",
-      "description": "Claude Code only. The ID of the Microsoft Entra tenant you sign in to Power BI with. Claude in the browser and Claude Desktop use the hosted BI Pixie connector and do not need it.",
-      "required": false
-    },
-    "workspace_name": {
-      "type": "string",
-      "title": "BI Pixie workspace",
-      "description": "Claude Code only. The name of the Power BI workspace that holds your BI Pixie Dashboard semantic model. With the BI Pixie workload, it is the Fabric workspace where you created the BI Pixie item.",
-      "required": false
-    },
-    "dataset_name": {
-      "type": "string",
-      "title": "BI Pixie Dashboard semantic model",
-      "description": "Claude Code only. The name of your BI Pixie Dashboard semantic model, if you renamed it.",
-      "required": false,
-      "default": "BI Pixie Dashboard"
-    },
-    "api_app_id": {
-      "type": "string",
-      "title": "BI Pixie API application ID",
-      "description": "Claude Code only, and optional. It lets the local server manage BI Pixie for you, such as running a benchmark. The value for BI Pixie Cloud and the BI Pixie workload is in the plugin's README. Left empty, the local server still answers questions about your data.",
-      "required": false,
-      "sensitive": true
-    }
-  }
+  "termsOfServiceUrl": "https://bipixie.com/terms-of-service"
 }
