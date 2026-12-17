@@ -24,7 +24,7 @@ The **Use BI Pixie in Claude** card on the AI Assistants page shows the connecto
 /plugin install bipixie@bipixie
 ```
 
-With the plugin, Claude Code has the skill. The hosted BI Pixie connector answers only Claude's own cloud, so in Claude Code it shows as not connected. To let Claude Code read your semantic models and your BI Pixie usage, run the BI Pixie MCP server on your own computer. It is the MIT licensed `bipixie-mcp` package on PyPI, and the plugin does not install it. Run `az login`, then run `uvx bipixie-mcp setup` in a terminal. The guided setup signs you in, lets you pick your BI Pixie Dashboard semantic model, and writes the block to add to Claude Code. The full steps are in the MCP Server Setup guide: https://bipixie.com/docs/cloud/mcp-server for BI Pixie Cloud, and https://bipixie.com/docs/fabric-workload/ai-assistants for the workload.
+With the plugin, Claude Code has the skill. The hosted BI Pixie connector answers only Claude's own cloud, so in Claude Code it shows as not connected. To let Claude Code read your semantic models and your BI Pixie usage, run the BI Pixie MCP server on your own computer. It is the MIT licensed `bipixie-mcp` package on PyPI, and the plugin does not install it. Its guided setup signs you in, lets you pick your BI Pixie Dashboard semantic model, and writes the block to add to Claude Code. The steps are in the MCP Server Setup guide: https://bipixie.com/docs/cloud/mcp-server for BI Pixie Cloud, and https://bipixie.com/docs/fabric-workload/ai-assistants for the workload.
 
 ## What data it sends
 
