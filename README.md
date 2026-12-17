@@ -30,6 +30,8 @@ With the plugin, Claude Code has the skill. The hosted BI Pixie connector answer
 
 - **The hosted connector** sends your question's tool calls to BI Pixie at `https://mcp.bipixie.com/mcp`. BI Pixie runs the query in Power BI as you and returns the result to Claude. BI Pixie keeps a record of each query (which tool, which fields, how many rows) and never keeps the values it returns.
 - **The plugin itself** runs nothing on your computer and installs nothing. If you add the BI Pixie MCP server to Claude Code yourself, it runs on your own computer and calls Power BI and the BI Pixie API directly, as you.
+- **Whose activity BI Pixie records.** In the Power BI reports where your organization added BI Pixie's tracking pixels (Pixies), BI Pixie records how people use them: the pages they open, the visuals and filters they click, and the feedback they give. Your organization decides this and is responsible for telling those people. By default BI Pixie keeps no names: it counts people by a masked identifier, keeps only a hash of IP addresses and leaves out the values people select, and an administrator can delete one person's records.
+- **Ratings and validation.** When you rate an answer, comment on it or ask a colleague to validate it, BI Pixie saves that question and answer in your BI Pixie account.
 - **Usage data** comes back as counts and rankings. The skill tells Claude not to ask for the names of the people who viewed a report.
 - **Changes** such as starting a benchmark always show a preview first, and run only after you agree.
 
