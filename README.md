@@ -13,23 +13,16 @@ The plugin holds one skill and the hosted BI Pixie connector. It runs no code on
 
 ## How to use it
 
-**Claude in the browser, Claude Desktop and Cowork.** Install the plugin, then connect the BI Pixie connector when Claude asks, and sign in with your work account. Ask a question such as "What was revenue by region last quarter in the Sales semantic model?"
+**Claude in the browser, Claude Desktop and Cowork.** Add the plugin from the Claude directory, then connect the BI Pixie connector when Claude asks, and sign in with your work account. Ask a question such as "What was revenue by region last quarter in the Sales semantic model?"
 
 The **Use BI Pixie in Claude** card on the AI Assistants page shows the connector address for your account, in case Claude asks for one. In BI Pixie Cloud, the AI Assistants page is in the portal at https://app.bipixie.com. With the workload, open your BI Pixie item in Microsoft Fabric, and the AI Assistants page is in the item.
 
-**Claude Code.** Install the plugin with these two commands:
-
-```
-/plugin marketplace add bi-pixie/bipixie-claude-plugin
-/plugin install bipixie@bipixie
-```
-
-With the plugin, Claude Code has the skill. The hosted BI Pixie connector answers only Claude's own cloud, so in Claude Code it shows as not connected. To let Claude Code read your semantic models and your BI Pixie usage, run the BI Pixie MCP server on your own computer. It is the MIT licensed `bipixie-mcp` package on PyPI, and the plugin does not install it. Its guided setup signs you in, lets you pick your BI Pixie Dashboard semantic model, and writes the block to add to Claude Code. The steps are in the MCP Server Setup guide: https://bipixie.com/docs/cloud/mcp-server for BI Pixie Cloud, and https://bipixie.com/docs/fabric-workload/ai-assistants for the workload.
+**Claude Code.** Add the plugin from the Claude directory, and Claude Code has the skill. The hosted BI Pixie connector answers only Claude's own cloud, so in Claude Code it shows as not connected. To let Claude Code read your semantic models and your BI Pixie usage, run the BI Pixie MCP server on your own computer, apart from this plugin. The MCP Server guide describes it: https://bipixie.com/docs/cloud/mcp-server for BI Pixie Cloud, and https://bipixie.com/docs/fabric-workload/ai-assistants for the workload.
 
 ## What data it sends
 
 - **The hosted connector** sends your question's tool calls to BI Pixie at `https://mcp.bipixie.com/mcp`. BI Pixie runs the query in Power BI as you and returns the result to Claude. BI Pixie keeps a record of each query (which tool, which fields, how many rows) and never keeps the values it returns.
-- **The plugin itself** runs nothing on your computer and installs nothing. If you add the BI Pixie MCP server to Claude Code yourself, it runs on your own computer and calls Power BI and the BI Pixie API directly, as you.
+- **The plugin itself** runs nothing on your computer and changes nothing there. If you add the BI Pixie MCP server to Claude Code yourself, it runs on your own computer and calls Power BI and the BI Pixie API directly, as you.
 - **Whose activity BI Pixie records.** In the Power BI reports where your organization added BI Pixie's tracking pixels (Pixies), BI Pixie records how people use them: the pages they open, the visuals and filters they click, and the feedback they give. Your organization decides this and is responsible for telling those people. By default BI Pixie keeps no names: it counts people by a masked identifier, keeps only a hash of IP addresses and leaves out the values people select, and an administrator can delete one person's records.
 - **Ratings and validation.** When you rate an answer, comment on it or ask a colleague to validate it, BI Pixie saves that question and answer in your BI Pixie account.
 - **Usage data** comes back as counts and rankings. The skill tells Claude not to ask for the names of the people who viewed a report.

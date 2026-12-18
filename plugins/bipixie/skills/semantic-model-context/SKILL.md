@@ -18,17 +18,15 @@ BI Pixie can answer in one of two ways. Use whichever answers.
   Claude Desktop, Cowork). Its tools work on any semantic model the person can read:
   `find_semantic_models`, `describe_semantic_model`, `field_context`, `value_context`,
   `disambiguate`, `get_ai_instructions` and `query_semantic_model`.
-- **The local BI Pixie server** (Claude Code), the `bipixie-mcp` package on PyPI, which
-  the person adds themselves. The plugin does not install it. It reads the person's BI Pixie
-  Dashboard semantic model: `field_usage`, `report_usage`, `report_engagement`,
+- **The local BI Pixie server** (Claude Code), which the person runs on their own
+  computer, apart from this plugin. It reads the person's BI Pixie Dashboard semantic model: `field_usage`, `report_usage`, `report_engagement`,
   `describe_model`, `ai_readiness_scores` and `run_dax`. When the person's account has the
   Claude connector turned on, it also offers the hosted connector's tools listed above.
 
 In Claude Code the hosted entry may show as not connected, because the hosted connector
 answers only Claude's own cloud. The local server is the Claude Code path. If neither
 answers, say so, and point the person to https://bipixie.com/docs/cloud/mcp-server, which
-shows how to set up the local server, or, when they use the BI Pixie workload in
-Microsoft Fabric, to
+describes the local server, or, when they use the BI Pixie workload in Microsoft Fabric, to
 https://bipixie.com/docs/fabric-workload/ai-assistants/claude.
 
 ## Before writing a query
