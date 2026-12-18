@@ -21,10 +21,16 @@ The plugin is for Claude in the browser, Claude Desktop and Cowork, where the ho
 
 ## What data it keeps
 
-- **Your chats stay in Claude.** BI Pixie does not store your questions, Claude's answers or the data Power BI returns. The connector at `https://mcp.bipixie.com/mcp` runs each query in Power BI as you and returns the result to Claude. BI Pixie's service logs note only which tool ran, the measure and column names a query used, and how many rows came back, never your question, the answer, a data value or who asked.
-- **BI Pixie saves something only when you choose to share it.** When you rate an answer, BI Pixie keeps the question and the answer with your rating, and any comment you add. When you ask for validation, BI Pixie sends the question, the answer, the query Claude ran and your note to your team's validator, so they can check it. Your BI Pixie admins can read these ratings, comments and requests, with your name, and the card tells you so first.
-- **Changes** such as starting a benchmark always show a preview first, and run only after you agree.
-- **The plugin itself** runs nothing on your computer and changes nothing there.
+BI Pixie does not store your questions, Claude's answers or the data that Power BI returns. The connector at `https://mcp.bipixie.com/mcp` runs each query in Power BI as you and sends the result back to Claude. To fix problems, BI Pixie notes which action ran, which measures and columns it used, and whether it worked. It never notes your question, the answer, your data or who asked.
+
+BI Pixie saves your question and Claude's answer only when you choose to share them:
+
+- When you rate the answer, they are kept with your rating and any comment you add.
+- When you ask for validation, your team's validator receives them with the query Claude ran and your note.
+
+Your BI Pixie admins can read your ratings, comments and validation requests, with your name. You see this note on the rating card before you send anything.
+
+Before any change, such as starting a benchmark, you see a preview, and the change runs only after you agree. Nothing from the plugin runs on your computer.
 
 ## Links
 
