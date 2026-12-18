@@ -10,23 +10,14 @@ A semantic model often holds several measures that look alike ("Revenue", "Reven
 the reports built on a semantic model. Use that record to pick the field the business
 relies on before writing a query, instead of guessing from names.
 
-## Which BI Pixie tools are connected
+## The BI Pixie connector
 
-BI Pixie can answer in one of two ways. Use whichever answers.
-
-- **The hosted BI Pixie connector**, which this plugin connects (Claude in the browser,
-  Claude Desktop, Cowork). Its tools work on any semantic model the person can read:
-  `find_semantic_models`, `describe_semantic_model`, `field_context`, `value_context`,
-  `disambiguate`, `get_ai_instructions` and `query_semantic_model`.
-- **The local BI Pixie server** (Claude Code), which the person runs on their own
-  computer, apart from this plugin. It reads the person's BI Pixie Dashboard semantic model: `field_usage`, `report_usage`, `report_engagement`,
-  `describe_model`, `ai_readiness_scores` and `run_dax`. When the person's account has the
-  Claude connector turned on, it also offers the hosted connector's tools listed above.
-
-In Claude Code the hosted entry may show as not connected, because the hosted connector
-answers only Claude's own cloud. The local server is the Claude Code path. If neither
-answers, say so, and point the person to https://bipixie.com/docs/cloud/mcp-server, which
-describes the local server, or, when they use the BI Pixie workload in Microsoft Fabric, to
+This plugin connects the hosted BI Pixie connector (Claude in the browser, Claude Desktop,
+Cowork). Its tools work on any semantic model the person can read: `find_semantic_models`,
+`describe_semantic_model`, `field_context`, `value_context`, `disambiguate`,
+`get_ai_instructions` and `query_semantic_model`. If the connector does not answer, say so,
+and point the person to https://bipixie.com/docs/cloud/ai-assistants/claude, or, when they
+use the BI Pixie workload in Microsoft Fabric, to
 https://bipixie.com/docs/fabric-workload/ai-assistants/claude.
 
 ## Before writing a query
@@ -42,17 +33,14 @@ https://bipixie.com/docs/fabric-workload/ai-assistants/claude.
 4. **Pick the fields people use.** With `field_context`, search for the business terms in
    the question ("revenue", "region"), and prefer the field with the most use in reports.
    When a term matches more than one field, call `disambiguate` with the terms, and use
-   the candidate it ranks first. Without the hosted tools, call `field_usage` with the
-   report's name, and treat fields that `field_usage` with `unused_only` returns as a
-   warning sign.
+   the candidate it ranks first.
 5. **Pick the values people filter on.** When the question names a value ("West",
    "Enterprise"), call `value_context` for that column, and use the spelling that reports
    actually filter on.
 6. **Check the data when it matters.** When the answer depends on something like the
    latest date with data or the fiscal calendar, check it first with
    `check_semantic_model`, a small read-only query.
-7. **Write the query, then run it.** Run it with `query_semantic_model` (or `run_dax` for
-   the BI Pixie Dashboard semantic model). Queries run as the person, with their
+7. **Write the query, then run it.** Run it with `query_semantic_model`. Queries run as the person, with their
    row-level security, so two people can get different answers. That is expected.
 
 ## When you answer
@@ -101,6 +89,5 @@ conversation. Never apply a change on your own initiative.
 ## AI Readiness
 
 When the person asks whether a semantic model is ready for AI, or why Copilot or an agent
-answers badly on it, read its AI Readiness scores (`get_ai_readiness` on the hosted
-connector, `ai_readiness_scores` locally) and explain the lowest scores and what would
+answers badly on it, read its AI Readiness scores with `get_ai_readiness` and explain the lowest scores and what would
 raise them.
