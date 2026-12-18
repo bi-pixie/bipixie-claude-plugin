@@ -19,13 +19,12 @@ The **Use BI Pixie in Claude** card on the AI Assistants page shows the connecto
 
 The plugin is for Claude in the browser, Claude Desktop and Cowork, where the hosted BI Pixie connector answers.
 
-## What data it sends
+## What data it keeps
 
-- **The hosted connector** sends your question's tool calls to BI Pixie at `https://mcp.bipixie.com/mcp`. BI Pixie runs the query in Power BI as you and returns the result to Claude. BI Pixie keeps a record of each query (which tool, which fields, how many rows) and never keeps the values it returns.
-- **The plugin itself** runs nothing on your computer and changes nothing there.
-- **Ratings and validation.** When you rate an answer, comment on it or ask a colleague to validate it, BI Pixie saves that question and answer in your BI Pixie account.
-- **Usage data** comes back as counts and rankings. The skill tells Claude not to ask for the names of the people who viewed a report.
+- **Your chats stay in Claude.** BI Pixie does not store your questions, Claude's answers or the data Power BI returns. The connector at `https://mcp.bipixie.com/mcp` runs each query in Power BI as you and returns the result to Claude. BI Pixie's service logs note only which tool ran, the measure and column names a query used, and how many rows came back, never your question, the answer, a data value or who asked.
+- **BI Pixie saves something only when you choose to share it.** When you rate an answer, BI Pixie keeps the question and the answer with your rating, and any comment you add. When you ask for validation, BI Pixie sends the question, the answer, the query Claude ran and your note to your team's validator, so they can check it. Your BI Pixie admins can read these ratings, comments and requests, with your name, and the card tells you so first.
 - **Changes** such as starting a benchmark always show a preview first, and run only after you agree.
+- **The plugin itself** runs nothing on your computer and changes nothing there.
 
 ## Links
 
