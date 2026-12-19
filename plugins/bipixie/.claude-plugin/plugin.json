@@ -1,7 +1,7 @@
 {
   "name": "bipixie",
   "displayName": "BI Pixie for Claude",
-  "version": "1.2.5",
+  "version": "1.2.6",
   "description": "Answers from your Power BI semantic models in Claude, using the measures your reports use, with ratings, validation and benchmarks, through the BI Pixie connector.",
   "author": {
     "name": "Gil Raviv",
