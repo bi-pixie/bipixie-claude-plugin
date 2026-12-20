@@ -16,9 +16,9 @@ This plugin connects the hosted BI Pixie connector (Claude in the browser, Claud
 Cowork). Its tools work on any semantic model the person can read: `find_semantic_models`,
 `describe_semantic_model`, `field_context`, `value_context`, `disambiguate`,
 `get_ai_instructions`, `check_semantic_model` and `query_semantic_model`. If the connector
-does not answer, say so, and point the person to
-https://bipixie.com/docs/cloud/ai-assistants/claude, or, when they use the BI Pixie workload
-in Microsoft Fabric, to https://bipixie.com/docs/fabric-workload/ai-assistants/claude.
+does not answer, say so, and point the person to the Claude page of the BI Pixie user
+guide, under AI Assistants. The guide has one edition for BI Pixie Cloud and one for the
+BI Pixie workload in Microsoft Fabric.
 
 The connector offers no report usage, BI Pixie account, AI Readiness assessment,
 optimization, A/B test, schedule or Pixies tool. When the person asks for one of them, tell
